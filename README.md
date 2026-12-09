@@ -1,1 +1,9 @@
-<div align="center"><a href="https://github.com/Rchudding"><img align="top" src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/hero.svg?v=4f964132" width="100%" alt="Rchudding. I don&#x27;t write code. I manage the thing that does."></a><a href="https://clout-agx.pages.dev"><img align="top" src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/card-clout.svg?v=a99dafd2" width="50%" alt="Clout: your Discord status, for your AI coding"></a><a href="https://getcouch.pages.dev"><img align="top" src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/card-couch.svg?v=97ecc74b" width="50%" alt="Couch: code with Claude together, live"></a><a href="https://github.com/Rchudding?tab=repositories"><img align="top" src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/review.svg?v=285fab22" width="100%" alt="Claude&#x27;s annual review, updated daily"></a><a href="https://github.com/Rchudding"><img align="top" src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/footer.svg?v=d5f09f62" width="100%" alt="Built by Claude. Approved at 3am."></a></div>
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/hero.svg?v=3f44d483" width="100%" alt="Rchudding. I build tools for people who code with Claude.">
+
+<img src="https://raw.githubusercontent.com/Rchudding/Rchudding/main/assets/work.svg?v=52a32b2a" width="100%" alt="Projects: Clout and Couch. Recent commits.">
+
+<a href="https://clout-agx.pages.dev">Clout</a> &nbsp;·&nbsp; <a href="https://getcouch.pages.dev">Couch</a>
+
+</div>

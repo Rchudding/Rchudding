@@ -115,8 +115,6 @@ def t(x, y, s, size=SMALL, fill=TEXT, weight=400, anchor="start", cls="", extra=
 
 CSS = """
 text{font-variant-numeric:tabular-nums}
-.dot{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.alt{display:none}}
 """
 
@@ -149,145 +147,54 @@ def hline(x1, x2, y):
 
 # ---------------------------------------------------------------- hero
 
-
-def hero() -> str:
-    H = 500
-    x0, y0, w0, h0 = INSET, INSET, W - 2 * INSET, H - 2 * INSET
-    rnd = random.Random(7)
-    streaks = []
-    x = 560
-    while x < W:
-        sw = rnd.uniform(5, 26)
-        top = rnd.uniform(-160, -30)
-        op = rnd.uniform(.18, .75) * min(1, (x - 540) / 260)
-        g = rnd.choice(["sA", "sB", "sC"])
-        streaks.append(f'<rect x="{x:.1f}" y="{top:.1f}" width="{sw:.1f}" height="{H + 200}" fill="url(#{g})" opacity="{op:.2f}"/>')
-        x += sw * rnd.uniform(.55, 1.05)
-    defs = f"""<defs>
-<clipPath id="clip"><rect x="{x0}" y="{y0}" width="{w0}" height="{h0}" rx="{RADIUS}"/></clipPath>
-<linearGradient id="sA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset=".45" stop-color="{ACC}"/><stop offset="1" stop-color="#173f8f" stop-opacity="0"/></linearGradient>
-<linearGradient id="sB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}"/><stop offset=".6" stop-color="#2367d6"/><stop offset="1" stop-color="#0d2a66" stop-opacity="0"/></linearGradient>
-<linearGradient id="sC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d7fe0" stop-opacity=".9"/><stop offset=".7" stop-color="#16408f"/><stop offset="1" stop-color="#0a1a3d" stop-opacity="0"/></linearGradient>
-<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset=".4" stop-color="{BG}"/><stop offset=".64" stop-color="{BG}" stop-opacity="0"/></linearGradient>
-<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity=".9"/></linearGradient>
-<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.4"/></filter>
-</defs>"""
-
-    # The manager at work, on a loop.
-    lines = [
-        ("you", ACC, "make it better", TEXT),
-        ("claude", MUT, "reading 14 files", SEC),
-        ("claude", MUT, "✓ edited 14 files", SEC),
-        ("you", ACC, "sick. ship it", TEXT),
-        ("claude", MUT, "✓ pushed to main", SEC),
-    ]
-    tx, ty, tw = 700, 96, 428
-    lh = 44
-    th = 52 + lh * (len(lines) + 1) + 12
-    cycle = 13.0
-    css = "@keyframes cur{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:cur 1s steps(1) infinite}"
-    term = [
-        f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="16" fill="{BG}" fill-opacity=".84"/>',
-        f'<rect x="{tx + .5}" y="{ty + .5}" width="{tw - 1}" height="{th - 1}" rx="15.5" fill="none" stroke="{ICE}" stroke-opacity=".16"/>',
-    ]
-    for i in range(3):
-        term.append(f'<circle cx="{tx + 26 + i * 18}" cy="{ty + 26}" r="5" fill="{TEXT}" fill-opacity=".16"/>')
-    for i, (who, wc, msg, mc) in enumerate(lines):
-        start = (0.8 + i * 1.7) / cycle * 100
-        css += (
-            f"@keyframes l{i}{{0%,{start:.1f}%{{opacity:0;transform:translateY(4px)}}"
-            f"{start + 2.5:.1f}%,88%{{opacity:1;transform:none}}94%,100%{{opacity:0}}}}"
-            f".l{i}{{animation:l{i} {cycle}s ease-out infinite}}"
-        )
-        yy = ty + 52 + 30 + i * lh
-        term.append(f'<g class="l{i}">' + t(tx + 26, yy, who, fill=wc, weight=500) + t(tx + 120, yy, msg, fill=mc) + "</g>")
-    cy = ty + 52 + 30 + len(lines) * lh
-    term.append(t(tx + 26, cy, "you", fill=ACC, weight=500))
-    term.append(f'<rect class="cur" x="{tx + 120}" y="{cy - 18}" width="10" height="23" fill="{ICE}"/>')
-
-    lx = 68
-    body = [
-        defs,
-        f'<g clip-path="url(#clip)"><rect width="{W}" height="{H}" fill="{BG}"/>',
-        f'<g filter="url(#soft)">{"".join(streaks)}</g>',
-        f'<rect width="{W}" height="{H}" fill="url(#fadeL)"/><rect width="{W}" height="{H}" fill="url(#fadeB)"/></g>',
-        f'<rect x="{x0 + .5}" y="{y0 + .5}" width="{w0 - 1}" height="{h0 - 1}" rx="{RADIUS - .5}" fill="none" stroke="{TEXT}" stroke-opacity=".08"/>',
-        live_dot(lx + 5, 94),
-        t(lx + 22, 101, "Rchudding · Claude's manager", fill=SEC),
-        t(lx, 192, "I don't write code.", BIG, TEXT, 500),
-        t(lx, 256, "I manage the thing", BIG, ICE, 500),
-        t(lx, 320, "that does.", BIG, ICE, 500),
-        t(lx, 396, "11.5 billion tokens approved since September.", fill=SEC),
-        t(lx, 430, "Lines typed by me: zero.", fill=SEC),
-        *term,
-    ]
-    return svg(H, "".join(body), css, label="Rchudding. I don't write code. I manage the thing that does.")
+# Discord's own dark popout colours, so the card reads as the real thing.
+D_CARD = "#111214"
+D_TEXT = "#f2f3f5"
+D_SEC = "#b5bac1"
 
 
-# ---------------------------------------------------------------- cards
-
-CARD_W = 600
-CARD_H = 540
-
-
-def card(side, index, name, desc, visual, foot_l, foot_r, css="", label=""):
-    x = INSET if side == "left" else 12
-    y = INSET
-    w = CARD_W - INSET - 12
-    h = CARD_H - 2 * INSET
-    px = x + 36
-    out = [panel(x, y, w, h)]
-    out.append(t(px, y + 60, f"Direct report {index:02d}", fill=MUT))
-    out.append(t(px, y + 128, name, BIG, TEXT, 500))
-    for i, ln in enumerate(wrap(desc, SMALL, w - 72)[:2]):
-        out.append(t(px, y + 178 + i * 32, ln, fill=SEC))
-    out.append(visual(px, y + 246, w - 72))
-    fy = y + h - 36
-    out.append(hline(x, x + w, fy - 42))
-    out.append(t(px, fy, foot_l, fill=MUT))
-    out.append(t(x + w - 36, fy, foot_r, fill=ACC, anchor="end"))
-    return svg(CARD_H, "".join(out), css, w=CARD_W, label=label)
-
-
-VIS_H = 172
-
-
-def clout_visual(x, y, w):
+def clout_card(x, y):
+    """The Clout card as Discord shows it. Its stat line flips, like the real one."""
+    w, h = 496, 236
+    ix, iy, s = x + 28, y + 72, 96
+    k = s / 64
     stats = ["237M tokens today", "$124 API value today", "51-day streak"]
-    lx = x + 24
     out = [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{VIS_H}" rx="16" fill="{SURF2}"/>',
-        f'<rect x="{lx}" y="{y + 50}" width="72" height="72" rx="16" fill="{AMBER}"/>',
-        f'<path d="M{lx + 46.1} {y + 50 + 24.75}a15.75 15.75 0 1 0 0 22.5" fill="none" stroke="#14110a" stroke-width="7.9" stroke-linecap="round"/>',
-        f'<circle cx="{lx + 50.6}" cy="{y + 50 + 36}" r="4" fill="#14110a"/>',
-        t(lx + 96, y + 64, "Claude Code · Clout", fill=TEXT, weight=500),
-        t(lx + 96, y + 98, "Draining Africa's wells", fill=SEC),
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{D_CARD}"/>',
+        f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".06"/>',
+        t(x + 28, y + 48, "Using an app", fill=D_SEC, weight=500),
+        f'<rect x="{ix}" y="{iy}" width="{s}" height="{s}" rx="20" fill="{AMBER}"/>',
+        f'<path d="M{ix + 41 * k:.1f} {iy + 22 * k:.1f}a{14 * k:.2f} {14 * k:.2f} 0 1 0 0 {20 * k:.2f}" fill="none" '
+        f'stroke="#14110a" stroke-width="{7 * k:.1f}" stroke-linecap="round"/>',
+        f'<circle cx="{ix + 45 * k:.1f}" cy="{iy + 32 * k:.1f}" r="{3.5 * k:.1f}" fill="#14110a"/>',
+        t(x + 148, y + 96, "Claude Code", fill=D_TEXT, weight=500),
+        t(x + 148, y + 130, "Draining Africa's wells", fill=D_SEC),
+        t(x + 148, y + 198, "2:48:11 elapsed", fill=D_SEC),
     ]
-    for i, s in enumerate(stats):
-        out.append(t(lx + 96, y + 132, s, fill=SEC, cls="s0" if i == 0 else f"s{i} alt"))
+    for i, st in enumerate(stats):
+        out.append(t(x + 148, y + 164, st, fill=D_SEC, cls="s0" if i == 0 else f"s{i} alt"))
     return "".join(out)
 
 
-CLOUT_CSS = (
-    "@keyframes flip{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}"
-    ".s0{animation:flip 9s infinite}.s1{opacity:0;animation:flip 9s -6s infinite}"
-    ".s2{opacity:0;animation:flip 9s -3s infinite}"
+FLIP_CSS = (
+    "@keyframes flip{0%{opacity:0}3%,30%{opacity:1}33%,100%{opacity:0}}"
+    ".s0{animation:flip 12s ease-out infinite}.s1{opacity:0;animation:flip 12s ease-out -8s infinite}"
+    ".s2{opacity:0;animation:flip 12s ease-out -4s infinite}"
 )
 
 
-def couch_visual(x, y, w):
-    rows = [("mate", ICE, "add tests for login"), ("you", ACC, "approved"), ("claude", MUT, "writing tests…")]
-    lx = x + 24
-    out = [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{VIS_H}" rx="16" fill="{SURF2}"/>',
-        t(lx, y + 44, "couch join", fill=MUT) + t(lx + width("couch join ", SMALL), y + 44, "tiger-lamp-42", fill=ACC, weight=500),
-    ]
-    for i, (who, c, msg) in enumerate(rows):
-        yy = y + 88 + i * 34
-        out.append(f'<circle cx="{lx + 5}" cy="{yy - 7}" r="5" fill="{c}"/>')
-        out.append(t(lx + 22, yy, who, fill=c, weight=500))
-        out.append(t(lx + 112, yy, msg, fill=TEXT if who != "claude" else SEC))
-    return "".join(out)
+def hero() -> str:
+    H = 456
+    x, y, w, h = INSET, INSET, W - 2 * INSET, H - 2 * INSET
+    lx = 64
+    out = [panel(x, y, w, h)]
+    out.append(t(lx, 180, "Rchudding", BIG, TEXT, 500))
+    for i, ln in enumerate(["I build tools for people who code with Claude.", "Everything here was written with Claude Code."]):
+        out.append(t(lx, 236 + i * 34, ln, fill=SEC))
+    out.append(t(lx, 344, "11.5B tokens since September, counted by Clout", fill=MUT))
+    out.append(clout_card(640, 110))
+    return svg(H, "".join(out), FLIP_CSS,
+               label="Rchudding. I build tools for people who code with Claude.")
 
 
 # ---------------------------------------------------------------- live stats
@@ -335,71 +242,33 @@ def fetch_stats() -> dict:
     return json.loads(cache.read_text())
 
 
-def review(stats: dict) -> str:
-    H = 720
+def work(stats: dict) -> str:
+    H = 400
     x, y, w, h = INSET, INSET, W - 2 * INSET, H - 2 * INSET
-    px = x + 48
+    lx, rx = 64, 600
     out = [panel(x, y, w, h)]
-    out.append(live_dot(px + 5, y + 62))
-    out.append(t(px + 22, y + 69, f"Performance review · updated {stats['updated']}", fill=SEC))
-    out.append(t(px, y + 140, "Claude, annual review", BIG, TEXT, 500))
+    out.append(f'<line x1="{rx - 40}" y1="{y + 40}" x2="{rx - 40}" y2="{y + h - 40}" stroke="{TEXT}" stroke-opacity=".08"/>')
 
-    rows = [
-        ("Employee", "Claude"),
-        ("Manager", "Rchudding"),
-        ("Commits shipped, 30 days", f"{stats['shipped']:,}"),
-        ("Public repos", f"{stats['repos']:,}"),
-        ("Tokens approved", TOKENS_APPROVED),
-        ("Lines typed by me", "0"),
-        ("Rating", "Exceeds expectations"),
+    out.append(t(lx, y + 64, "Projects", fill=MUT))
+    projects = [
+        ("Clout", "Your Discord status for your AI coding", "clout-agx.pages.dev"),
+        ("Couch", "Code with Claude together, live", "getcouch.pages.dev"),
     ]
-    col_w = 500
-    top = y + 196
-    rh = 64
-    for i, (k, v) in enumerate(rows):
-        out.append(hline(px, px + col_w, top + i * rh))
-        yy = top + i * rh + 41
-        out.append(t(px, yy, k, fill=SEC))
-        out.append(t(px + col_w, yy, v, fill=ACC if k == "Rating" else TEXT, weight=500, anchor="end"))
-    out.append(hline(px, px + col_w, top + len(rows) * rh))
+    for i, (name, desc, url) in enumerate(projects):
+        py = y + 128 + i * 128
+        out.append(t(lx, py, name, fill=TEXT, weight=500))
+        out.append(t(lx, py + 34, desc, fill=SEC))
+        out.append(t(lx, py + 68, url, fill=ACC))
 
-    # Right column: live commit feed, then the manager's comment
-    hx = 620
-    hw = x + w - 48 - hx
-    out.append(hline(hx, hx + hw, top))
-    out.append(t(hx, top + 41, "Latest from the team", fill=MUT))
-    for i, (when, repo, msg) in enumerate(stats["feed"][:4]):
-        yy = top + 41 + (i + 1) * 46
+    out.append(t(rx, y + 64, "Recent commits", fill=MUT))
+    cw = x + w - 64 - rx
+    for i, (when, repo, msg) in enumerate(stats["feed"][:6]):
+        ry = y + 128 + i * 44
         d = datetime.strptime(when[:10], "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
-        out.append(t(hx, yy, repo, fill=ACC, weight=500))
-        mx = hx + 96
-        out.append(t(mx, yy, fit(msg, SMALL, hw - 96 - 72), fill=TEXT))
-        out.append(t(hx + hw, yy, d, fill=MUT, anchor="end"))
-
-    by = top + 41 + 5 * 46 - 4
-    bh = top + len(rows) * rh - by
-    out.append(panel(hx, by, hw, bh, SURF2, 16))
-    out.append(t(hx + 28, by + 48, "Manager's comment", fill=MUT))
-    out.append(t(hx + 28, by + 86, "“No idea how any of it works.", fill=ICE, weight=500))
-    out.append(t(hx + 28, by + 118, "Keep it.”", fill=ICE, weight=500))
-    sx, sy = hx + hw - 104, by + bh - 44
-    out.append(
-        f'<g transform="rotate(-8 {sx} {sy})"><rect x="{sx - 78}" y="{sy - 26}" width="156" height="46" rx="10" '
-        f'fill="none" stroke="{ACC}" stroke-width="2.5" stroke-opacity=".85"/>'
-        + t(sx, sy + 5, "APPROVED", fill=ACC, weight=500, anchor="middle", extra=' letter-spacing="2.5"')
-        + "</g>"
-    )
-    return svg(H, "".join(out),
-               label=f"Claude's annual review: {stats['shipped']} commits shipped in the last 30 days. Rating: exceeds expectations.")
-
-
-def footer() -> str:
-    H = 196
-    out = [
-        t(W / 2, 112, "Built by Claude. Approved at 3am.", BIG, ICE, 500, anchor="middle"),
-        t(W / 2, 160, "Rchudding · localhost", fill=MUT, anchor="middle"),
-    ]
-    return svg(H, "".join(out), label="Built by Claude. Approved at 3am.")
+        out.append(t(rx, ry, d, fill=MUT))
+        out.append(t(rx + 88, ry, repo, fill=TEXT, weight=500))
+        out.append(t(rx + 168, ry, fit(msg, SMALL, cw - 168), fill=SEC))
+    return svg(H, "".join(out), label="Projects: Clout and Couch. Recent commits.")
 
 
 # ---------------------------------------------------------------- write
@@ -407,37 +276,26 @@ def footer() -> str:
 
 def main():
     stats = fetch_stats()
-    files = {
-        "hero.svg": hero(),
-        "card-clout.svg": card(
-            "left", 1, "Clout", "Your Discord status, for your AI coding.",
-            clout_visual, "npm i -g cloutcard", "Site ↗", CLOUT_CSS,
-            label="Clout: your Discord status, for your AI coding."),
-        "card-couch.svg": card(
-            "right", 2, "Couch", "Code with Claude together, live.",
-            couch_visual, "Peer to peer", "Site ↗",
-            label="Couch: code with Claude together, live."),
-        "review.svg": review(stats),
-        "footer.svg": footer(),
-    }
+    files = {"hero.svg": hero(), "work.svg": work(stats)}
     v = {}
     for name, content in files.items():
         (ASSETS / name).write_text(content, encoding="utf-8")
         v[name] = hashlib.sha1(content.encode()).hexdigest()[:8]
+    for old in ("card-clout.svg", "card-couch.svg", "review.svg", "footer.svg"):
+        (ASSETS / old).unlink(missing_ok=True)
 
-    def img(name, href, w, alt):
+    def img(name, alt):
         src = f"https://raw.githubusercontent.com/{USER}/{USER}/main/assets/{name}?v={v[name]}"
-        return f'<a href="{href}"><img align="top" src="{src}" width="{w}" alt="{escape(alt)}"></a>'
+        return f'<img src="{src}" width="100%" alt="{escape(alt)}">'
 
-    readme = (
-        '<div align="center">'
-        + img("hero.svg", f"https://github.com/{USER}", "100%", "Rchudding. I don't write code. I manage the thing that does.")
-        + img("card-clout.svg", "https://clout-agx.pages.dev", "50%", "Clout: your Discord status, for your AI coding")
-        + img("card-couch.svg", "https://getcouch.pages.dev", "50%", "Couch: code with Claude together, live")
-        + img("review.svg", f"https://github.com/{USER}?tab=repositories", "100%", "Claude's annual review, updated daily")
-        + img("footer.svg", f"https://github.com/{USER}", "100%", "Built by Claude. Approved at 3am.")
-        + "</div>\n"
-    )
+    nl = chr(10)
+    readme = nl.join([
+        '<div align="center">', "",
+        img("hero.svg", "Rchudding. I build tools for people who code with Claude."), "",
+        img("work.svg", "Projects: Clout and Couch. Recent commits."), "",
+        '<a href="https://clout-agx.pages.dev">Clout</a> &nbsp;·&nbsp; <a href="https://getcouch.pages.dev">Couch</a>', "",
+        "</div>", "",
+    ])
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     print("wrote", ", ".join(f"{k} {len(files[k]) // 1024}KB" for k in files))
 
