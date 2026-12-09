@@ -1,6 +1,6 @@
 <h1 align="center">Rchudding</h1>
 
-<p align="center">I build stuff for Claude Code. Mostly for the clout.</p>
+<p align="center">Claude built all of this. I only know how to print hello world.</p>
 
 ---
 
