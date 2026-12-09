@@ -1,15 +1,15 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:14110a,100:f5b84a&height=180&section=header&text=Rchudding&fontColor=f3efe6&fontSize=56&fontAlignY=38&desc=chud%20%2B%20dunning&descAlignY=60&descSize=16" width="100%" alt="Rchudding">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0f1f,100:3fb6ff&height=180&section=header&text=Rchudding&fontColor=e6f4ff&fontSize=56&fontAlignY=38&desc=chud%20%2B%20dunning&descAlignY=60&descSize=16" width="100%" alt="Rchudding">
 
 <p align="center">
   <a href="https://github.com/Rchudding">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=2600&pause=900&color=F5B84A&center=true&vCenter=true&width=620&lines=Claude+built+all+of+this.;I+only+know+how+to+print+hello+world.;11.5+billion+tokens+since+September.;Lines+of+code+typed+by+me%3A+0;Currently%3A+approving+things+I+don't+understand" alt="Claude built all of this. I only know how to print hello world.">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=2600&pause=900&color=3FB6FF&center=true&vCenter=true&width=620&lines=Claude+built+all+of+this.;I+only+know+how+to+print+hello+world.;11.5+billion+tokens+since+September.;Lines+of+code+typed+by+me%3A+0;Currently%3A+approving+things+I+don't+understand" alt="Claude built all of this. I only know how to print hello world.">
   </a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/tokens%20burned-11.5B%2B-f5b84a?style=for-the-badge&labelColor=14110a" alt="11.5B+ tokens burned">
-  <img src="https://img.shields.io/badge/API%20value-%245%2C300%2B-f5b84a?style=for-the-badge&labelColor=14110a" alt="$5,300+ API value">
-  <img src="https://img.shields.io/badge/lines%20I%20wrote-0-e05d44?style=for-the-badge&labelColor=14110a" alt="Lines I wrote: 0">
+  <img src="https://img.shields.io/badge/tokens%20burned-11.5B%2B-3fb6ff?style=for-the-badge&labelColor=0a0f1f" alt="11.5B+ tokens burned">
+  <img src="https://img.shields.io/badge/API%20value-%245%2C300%2B-3fb6ff?style=for-the-badge&labelColor=0a0f1f" alt="$5,300+ API value">
+  <img src="https://img.shields.io/badge/lines%20I%20wrote-0-e05d44?style=for-the-badge&labelColor=0a0f1f" alt="Lines I wrote: 0">
 </p>
 
 ---
@@ -58,12 +58,12 @@ Peer to peer, and the host approves everything, so nobody runs `rm -rf` on your 
 ### Built with
 
 <p>
-  <img src="https://img.shields.io/badge/Claude%20Code-14110a?style=for-the-badge&logo=claude&logoColor=D97757" alt="Claude Code">
-  <img src="https://img.shields.io/badge/TypeScript-14110a?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Node.js-14110a?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js">
-  <img src="https://img.shields.io/badge/Cloudflare-14110a?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare">
-  <img src="https://img.shields.io/badge/Discord-14110a?style=for-the-badge&logo=discord&logoColor=5865F2" alt="Discord">
-  <img src="https://img.shields.io/badge/vibes-14110a?style=for-the-badge&logo=sparkfun&logoColor=f5b84a" alt="Vibes">
+  <img src="https://img.shields.io/badge/Claude%20Code-0a0f1f?style=for-the-badge&logo=claude&logoColor=D97757" alt="Claude Code">
+  <img src="https://img.shields.io/badge/TypeScript-0a0f1f?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Node.js-0a0f1f?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js">
+  <img src="https://img.shields.io/badge/Cloudflare-0a0f1f?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare">
+  <img src="https://img.shields.io/badge/Discord-0a0f1f?style=for-the-badge&logo=discord&logoColor=5865F2" alt="Discord">
+  <img src="https://img.shields.io/badge/vibes-0a0f1f?style=for-the-badge&logo=sparkfun&logoColor=3fb6ff" alt="Vibes">
 </p>
 
 ### Commits, eaten
@@ -73,4 +73,4 @@ Peer to peer, and the host approves everything, so nobody runs `rm -rf` on your 
   <img src="https://raw.githubusercontent.com/Rchudding/Rchudding/output/snake.svg" alt="A snake eating my contribution graph">
 </picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f5b84a,100:14110a&height=100&section=footer" width="100%" alt="">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:3fb6ff,100:0a0f1f&height=100&section=footer" width="100%" alt="">
